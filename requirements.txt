@@ -1,0 +1,21 @@
+# Python >= 3.10. Versions in brackets: environment used to verify the scripts
+# (conda env /mnt/jeoproc/envs/REFOCUS/CTYCL_grid + GDAL/rasterio of the BDAP nodes).
+numpy            # [1.26.4]  CTYGRA/zonal steps were run with numpy 1.x
+pandas>=2.0      # [2.3.0]
+geopandas        # [1.1.1]
+shapely>=2       # [2.0]
+matplotlib       # [3.10.3]  manuscript figures were produced with an older 3.x (sub-pixel font/layout differences)
+scipy>=1.9       # [1.15.3]  pearsonr(...).statistic
+scikit-learn     # [1.7.1]   r2_score
+pyarrow          # [20.0.0]  feather files
+joblib           # [1.5.1]
+rasterio>=1.3    # [1.3.9]
+gdal             # [3.8.4]   Python bindings (osgeo) + command-line tools:
+                 #           gdalbuildvrt, gdal_translate, gdal_rasterize, ogr2ogr
+sqlalchemy>=2.0  # [2.0.37]
+psycopg2         # [2.9.10]
+
+# Not installable with pip:
+#   QGIS >= 3.34 with its Python bindings  (04_eurostat_comparison/01_zonal_histogram_nuts.py)
+#   GNU parallel                            (batch runs over tiles / years)
+#   Access to the PostGIS database refocus_db (JRC BDAP), see README.md
